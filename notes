@@ -1,0 +1,7 @@
+To run the code:
+uvicorn main:app --reload
+
+Link to delete files (only accessible to admin):
+https://yourapp.onrender.com/delete/<filename>
+
+

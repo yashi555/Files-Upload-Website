@@ -1,0 +1,13 @@
+<h1>Files in Playlist: {{ playlist }}</h1>
+
+<ul>
+{% for f in files %}
+    <li>
+        {{ f }} |
+        <a href="/public/preview/{{ playlist }}/{{ f }}" target="_blank">Preview</a> |
+        <a href="/public/download/{{ playlist }}/{{ f }}">Download</a>
+    </li>
+{% endfor %}
+</ul>
+
+<a href="/public/playlists">Back</a>

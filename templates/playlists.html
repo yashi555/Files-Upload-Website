@@ -1,0 +1,7 @@
+<h1>All Playlists</h1>
+
+<ul>
+{% for p in playlists %}
+    <li><a href="/public/playlist/{{ p }}">{{ p }}</a></li>
+{% endfor %}
+</ul>
