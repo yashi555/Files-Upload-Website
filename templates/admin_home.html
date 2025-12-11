@@ -11,7 +11,7 @@
 <h3>Upload File</h3>
 <form action="/admin/upload" enctype="multipart/form-data" method="post">
     <select name="playlist">
-        {% for p in playlists %}
+        {% for p in playlists_files.keys() %}
         <option value="{{ p }}">{{ p }}</option>
         {% endfor %}
     </select>
@@ -21,9 +21,22 @@
 
 <br><hr><br>
 
-<h3>Existing Playlists</h3>
+<h3>Existing Playlists & Files</h3>
 <ul>
-{% for p in playlists %}
-    <li><a href="/public/playlist/{{ p }}">{{ p }}</a></li>
+{% for p, files in playlists_files.items() %}
+    <li><b>{{ p }}</b>
+        <ul>
+        {% for f in files %}
+            <li>
+                {{ f }}
+                <form action="/admin/delete_file" method="post" style="display:inline;">
+                    <input type="hidden" name="playlist" value="{{ p }}">
+                    <input type="hidden" name="filename" value="{{ f }}">
+                    <button type="submit" style="color:red;">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    </li>
 {% endfor %}
 </ul>

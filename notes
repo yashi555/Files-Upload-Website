@@ -4,4 +4,40 @@ uvicorn main:app --reload
 Link to delete files (only accessible to admin):
 https://yourapp.onrender.com/delete/<filename>
 
+Webiste Link to access:
+- For admin:
+https://files-upload-website.onrender.com/
+- For users:
+https://files-upload-website.onrender.com/public/playlists
 
+
+Render.com is one of the simplest platforms to host FastAPI.
+
+Step 1 — Push your code to GitHub
+Go to https://github.com
+Create a new repository
+On your computer, run:
+
+git init
+git add .
+git commit -m "initial commit"
+git branch -M main
+git remote add origin https://github.com/yourusername/yourrepo.git
+git push -u origin main
+
+Step 2 — Create Render Web Service
+
+Go to https://render.com
+Log in with GitHub
+Click New → Web Service
+Select your repo
+Choose:
+Environment: Python
+
+Build Command:
+pip install -r requirements.txt
+
+Start Command:
+uvicorn main:app --host 0.0.0.0 --port 10000
+
+Click Create Web Service

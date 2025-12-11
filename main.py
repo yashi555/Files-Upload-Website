@@ -23,8 +23,20 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/admin", response_class=HTMLResponse)
 async def admin_home(request: Request):
     playlists = os.listdir(UPLOAD_DIR)
-    return templates.TemplateResponse("admin_home.html", {"request": request, "playlists": playlists})
+    playlists_files = {}
 
+    for p in playlists:
+        path = os.path.join(UPLOAD_DIR, p)
+        files = os.listdir(path)
+        playlists_files[p] = files
+
+    return templates.TemplateResponse(
+        "admin_home.html",
+        {
+            "request": request,
+            "playlists_files": playlists_files
+        }
+    )
 
 # -----------------------------
 # CREATE PLAYLIST
